@@ -12,6 +12,15 @@ import Foundation
         let ids = lib.items.map(\.id)
         precondition(lib.items.map(\.source.id) == ["000001.SS","^HSI","^IXIC"])
         precondition(lib.items.allSatisfy { $0.reading == nil && $0.cost == nil && $0.count == nil })
+        let key1 = "instance-1", key2 = "instance-2"
+        precondition(lib.advanceWidget(key:key1,fallback:ids[0],direction:1) == ids[1])
+        precondition(lib.widgetPick(key:key2,override:ids[2])?.id == ids[2])
+        precondition(lib.advanceWidget(key:key1,fallback:ids[0],direction:-1) == ids[0])
+        precondition(lib.widgetPick(key:key2,override:ids[2])?.id == ids[2])
+        var summaries = lib.items.filter { $0.id != ids[0] }
+        precondition(summaries.count == 2 && !summaries.contains { $0.id == ids[0] })
+        summaries = Array(summaries.prefix(5))
+        precondition(summaries.count <= 5)
         lib.small = ids[2]
         lib.medium = ids[1]
         precondition(lib.pick(medium:false,override:nil)?.id == ids[2])

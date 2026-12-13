@@ -102,6 +102,7 @@ struct Place: Codable, Identifiable {
 }
 struct Library: Codable {
     var items: [Place] = []
+    var widgetSelections: [String: UUID]?
     var style = LineStyle.line
     var small, medium: UUID?
     static func firstRun() -> Library {
@@ -111,6 +112,19 @@ struct Library: Codable {
     func pick(medium wide: Bool, override: UUID?) -> Place? {
         if let override { return item(override) ?? items.first }
         return item(wide ? medium : small) ?? items.first
+    }
+    func widgetPick(key: String, override: UUID?) -> Place? {
+        item(widgetSelections?[key]) ?? pick(medium:true, override:override)
+    }
+    mutating func advanceWidget(key: String, fallback: UUID?, direction: Int) -> UUID? {
+        guard !items.isEmpty else { return nil }
+        let current = widgetPick(key:key, override:fallback)
+        let index = items.firstIndex { $0.id == current?.id } ?? 0
+        let next = (index + direction + items.count) % items.count
+        var choices = widgetSelections ?? [:]
+        choices[key] = items[next].id
+        widgetSelections = choices
+        return items[next].id
     }
     mutating func remove(_ id: UUID) {
         items.removeAll { $0.id == id }

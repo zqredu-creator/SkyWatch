@@ -1,0 +1,45 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SkyWatch · 交互与页面</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:24px;max-width:1080px;background:#edf3fa;color:#173658;font:16px/1.65 system-ui}a{color:#125492;text-decoration:none}nav,a.tag{background:white;border-radius:16px;padding:12px;display:inline-block}nav a{margin:8px}section{margin:40px 0;display:flex;gap:32px;align-items:center;flex-wrap:wrap}article{flex:1;min-width:260px}p{margin:10px 0}small{display:block;opacity:.85;font-size:13px}b{font-weight:500;font-size:24px}i{font-style:normal;font-size:36px}em{font-style:normal;float:right}main{width:350px;max-width:100%;color:white;border-radius:36px;box-shadow:0 18px 40px #26497630;padding:18px;line-height:1.35;font-size:15px;background:linear-gradient(#1765ac,#57a9ef 24%,#1e71b9 46%,#104a91);position:relative;overflow:hidden;isolation:isolate}
+main:before,.city:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse 22% 6% at 100% 23%,#fff9,transparent),radial-gradient(ellipse 18% 4% at 89% 25%,#fffb,transparent),radial-gradient(ellipse 24% 7% at 0% 26%,#fff9,transparent)}
+header{text-align:center;margin:38px 0 18px}aside{margin-top:10px;border-radius:16px;padding:15px;background:#ffffff1c;flex:1}footer{text-align:center;margin-top:72px}main a{color:white}u{text-decoration:none;background:#ffffff24;padding:6px 9px;border-radius:50%}.row{display:flex;gap:10px}svg{width:100%;display:block}.track{background:linear-gradient(90deg,#61cbff,#fff,#ffe19a);height:5px;border-radius:5px;flex:1;align-self:center}.track:after{content:'';display:block;background:white;width:10px;height:10px;border-radius:10px;margin:-2px 0 0 73%}
+.list{background:linear-gradient(120deg,#264f80,#112d56);min-height:670px}.list:before{display:none}.city{display:block;position:relative;isolation:isolate;overflow:hidden;border-radius:13px;margin-top:10px;background:linear-gradient(155deg,#2467aa,#63abec,#2767a4);padding:11px}.city:before{transform:scale(2.7) translate(18%,14%)}.city em{text-align:right}.city>small:last-child{margin-top:27px}.widget{background:linear-gradient(165deg,#748496,#465668);color:#eef4fc;border-radius:24px;line-height:2;padding:14px}.widget:before{display:none}.widget svg{position:absolute;bottom:20px;left:0;opacity:.15;z-index:-1}.flow{background:white;border-radius:20px;padding:20px;line-height:2.2}.flow a{background:#e5f2ff;padding:4px;border-radius:6px;white-space:nowrap}summary{cursor:pointer}h2{margin:8px 0}
+.frame{max-width:100%}.pin{display:block;text-align:right;font-size:14px;font-weight:600;padding:10px 0}html{scroll-behavior:smooth} [id]{scroll-margin-top:16px}</style>
+<small>SKYWATCH　/　iOS 17+　/　01</small><h1>藏在天气里的自选</h1>
+<nav><a href="#flow">入口流程</a><a href="#d">01 详情</a><a href="#l">02 列表</a><a href="#e">03–06 表单与管理</a><a href="#w">07 桌面</a><a href="#states">状态规则</a></nav><p>原图　<a href="detail.png">详情</a>　<a href="list.png">列表</a>　<a href="widgets-v1.png">桌面</a>　<a href="Components.md">组件清单</a>　<a href="README.md">参考索引</a></p>
+<p>仅供个人使用。以下界面均为虚构示例，编号在机框外。点击机框中的菜单、列表或卡片可定位对应说明。</p>
+<h2 id="flow">入口流程图</h2><div class="flow">
+首次 → 预置三项 → <a href="#d">01 上证别名详情</a> ⇄ D1 横滑其他详情<br>
+<a href="#d">01</a> → ③ … → <a href="#edit">04 编辑</a> 或 <a href="#del">确认删除</a> → 相邻页 / 删空 → <a href="#empty">02 空态</a><br>
+<a href="#d">01</a> → ① 右下列表 → <a href="#l">02 天气</a> → L1 点卡 / 关闭 → <a href="#d">01 选中页 / 原页</a><br>
+<a href="#l">02</a> → ② ＋ / 空态添加 → <a href="#e">03 搜索 → 选择 → 填写</a> → 保存回列表，空态首次添加直达详情<br>
+<a href="#l">02</a> → ④ … → <a href="#settings">05 设置</a> / <a href="#manage">06 管理</a> → 拖动 / <a href="#edit">编辑</a> / <a href="#del">删除</a><br>
+<a href="#d">01 D4</a> / <a href="#l">02 L4</a> / <a href="#w">07 W1</a> → 点时间 → <a href="#states">单项刷新</a>　｜　02 L5 下拉 → 全部刷新<br>
+系统添加 → <a href="#w">07 小 / 中</a> → W2 点主体 → <a href="#d">01 对应详情</a>　｜　W3 长按编辑 → <a href="#settings">使用默认</a> / 指定　｜　W4 堆叠上下扫
+</div>
+<section id="d"><div class="frame"><a class="pin" href="#edit">③ 右上 · 编辑 / 删除 ↓</a><main><em><a href="#edit"><u>···</u></a></em>13:20<header><b>山茶</b><br><span style="font-size:46px">36.20°</span><small><a href="#states">13:20</a></small></header>
+<aside>☼　今日温变<br><i>+0.28°</i>　<b>+0.78%</b><small>晴间少云，气温小幅回升。</small>
+<svg viewBox="0 0 280 65"><path stroke="#fff7" stroke-dasharray="3 3" d="M0 38H256"/><text fill="white" font-size="11" x="259" y="42">0%</text><path fill="none" stroke="white" d="M0 46l10 -2 12 5 12 -1 14 7 10 -5 9 1 14 -8 7 2 6 -4 15 2 12 -9 20 -2 9 2 8 -3 11 1 10 -8 7 1 16 -4"/><circle cx="202" cy="21" r="3" fill="white"/></svg></aside>
+<aside>♧　今日温度范围<p class="row">35.70°<span class="track"></span>36.40°</p><small>距今日最高还差 0.20°。</small></aside>
+<div class="row"><aside>≈　体感温度<p><b>35.00°</b></p><small>比实况低 1.20°。</small></aside><aside>⁂　花粉计数<p><b>1,000</b></p><small>已填写当前数量。</small></aside></div>
+<footer><em><a href="#l"><u>☷</u></a></em>● ○ ○</footer></main><a class="pin" href="#l">① 右下 · 天气列表 ↑</a></div>
+<article><h2>01　详情 / 默认首页</h2>
+<p>D1　整页横滑，底部裸圆点指示。单项省略圆点。天空随昨收差切换晴、雨、阴。</p><p>③　右上 … → <a href="#edit">编辑</a>、<a href="#del">删除</a>。①　右下列表 → <a href="#l">天气</a>。D4　点时间重试。</p>
+<p>温变卡显示带符号的差值和百分比。细线按交易时段定位，虚线为昨收 0%，圆点止于最新时刻。圆滑段不得越过相邻端点。无分时则省略线。</p>
+<p>范围卡从低到高，全天同温时居中。体感为成本，花粉为数量，各自留空即隐藏。无历史记录时只描述当前填写情况。</p></article></section>
+<section id="l"><div class="frame"><div class="pin"><a href="#e">② 添加 ↓</a>　<a href="#settings">④ 设置 / 管理 ↓</a></div><main class="list"><em><a href="#e"><u>＋</u></a>　<a href="#settings"><u>···</u></a></em><a href="#d">关闭</a><h1>天气</h1>
+<a class="city" href="#d"><em><b>36.20°</b><small>+0.28°　+0.78%</small></em>山茶<small>13:20</small><small><em>35.70°　　 36.40°</em>晴 · 体感 35.00°</small></a>
+<a class="city" href="#d" style="filter:saturate(.45) brightness(.86)"><em><b>38.82°</b><small>−0.22°　−0.56%</small></em>远山<small>13:20</small><small><em>38.40°　　 39.25°</em>雨 · 体感 40.00°</small></a>
+<a class="city" href="#d" style="filter:saturate(.28)"><em><b>205.10°</b><small>0.00°　0.00%</small></em>白露<small>13:20</small><small><em>203.20°　　 207.80°</em>阴</small></a>
+<a class="city" href="#d"><em><b>21380.60°</b><small>+102.14°　+0.48%</small></em>海湾<small>13:20</small><small><em>21305.10°　　 21560.20°</em>晴</small></a></main></div>
+<article><h2>02　天气列表</h2><p>L1　点卡选中并关闭，左上关闭保留原页。②　＋ → <a href="#e">添加</a>。④　… → <a href="#settings">设置</a> / <a href="#manage">列表管理</a>。</p><p>L4　卡内时间单独可点，不触发跳页。L5　列表下拉强刷全部。列表只展示别名摘要。</p><p id="empty">删空后保留空列表，隐藏关闭，中央「添加」与右上 ＋ 同路。下次启动仍为空。</p></article></section>
+<div class="flow"><h2 id="e">03　添加</h2>原生表单。选市场 → 名称或代码 → 搜索 → 点选结果 → 输入唯一简称，选填成本和持股数量。无结果可改词，失败保留本机目录。取消放弃草稿，保存校验后返回来源页，空态首次添加直达详情。
+<h2 id="edit">04　编辑</h2>显示真实名称和代码，固定标的，可改简称、成本、数量。清空可选值即移除。取消 / 保存 / 删除。
+<p id="del">删除统一弹窗显示简称。取消留在原处，确认移除本地项及缓存。指定项失效则回退首项。</p>
+<h2 id="settings">05　设置</h2>走势三选一，默认折线，可改圆滑或隐藏。小号、中号各选跟随首项或指定简称。即时保存，完成返回。
+<h2 id="manage">06　列表管理</h2>拖动把手排序，点简称进入编辑，减号删除需确认。完成回列表。</div>
+<section id="w"><div class="frame"><main class="widget" style="width:172px"><em><small><a href="#states">13:20</a></small></em>☼ 山茶<br><b style="font-size:20px">128.60°</b><small>+1.57°　+1.24%</small><small>125.00°<br>126.80°　　 130.20°</small></main><p></p>
+<main class="widget"><svg style="bottom:31px;height:30px;opacity:.62" viewBox="0 0 320 55"><path stroke="white" stroke-dasharray="3 3" d="M12 39H308"/><path stroke="white" fill="none" d="M12 40L28 32 46 37 63 33 79 35 110 24 131 30 144 26 160 31 185 19 206 21 223 14 244 17 275 12"/></svg><em><a href="#states">13:20</a></em>☼ 山茶<br><b>128.60°</b>　+1.57°　+1.24%<br><br>126.80°　　 130.20°　125.00°</main></div>
+<article><h2>07　系统主屏</h2>W1　点时间请求刷新，成功显示本次刷新时间（精确到秒），失败保留上次成功时间，系统决定执行与重绘时机。W2　主体打开对应详情。W3　长按编辑覆盖该实例，未选沿用同尺寸默认。W4　系统同尺寸堆叠切换，不保证刷新。中号走势位于价格下方，低值靠左、高值靠右。中号沿用走势设置，小号无曲线。无项目时引导打开添加。</article></section>
+<h2 id="states">状态与数据边界</h2><p>首次写入山茶、远山、白露，分别对应上证指数、恒生指数、纳斯达克综合指数。详情进入和前台按需更新，列表进入更新全部。等待时保留上次内容，首次无数据用占位。失败显示「未更新」，不改变数据时间。旧日时间带日期，采用设备时区。无后台轮询。动态字号下卡片可纵向排列。</p>
+<p>真实名称、代码、金融输入只在添加或编辑出现。只向供应方发送查询词或标的代码，昵称、成本、数量留在本机。用户应避免在简称中使用真实信息。</p><a href="#flow">↑ 返回流程</a></html>
